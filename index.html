@@ -71,31 +71,34 @@
             margin-bottom: 1.5rem;
         }
 
-        .links-container {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 1.5rem;
-            margin-top: 1.5rem;
-            padding: 2rem;
-            background-color: white;
-            border-radius: 15px;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
-            max-width: 1000px;
-        }
+ .links-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+    padding: 2rem;
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    max-width: 1000px;
+    width: 100%;
+    box-sizing: border-box;
+}
 
-        .link-card {
-            width: 220px;
-            background: linear-gradient(to bottom right, #f8f9fa, #e9ecef);
-            padding: 1.8rem 1.2rem;
-            border-radius: 12px;
-            text-align: center;
-            transition: all 0.3s ease;
-            text-decoration: none;
-            color: #333;
-            border: 1px solid #e0e0e0;
-        }
-
+.link-card {
+    flex: 1 1 220px;
+    max-width: 250px;
+    min-width: 220px;
+    background: linear-gradient(to bottom right, #f8f9fa, #e9ecef);
+    padding: 1.8rem 1.2rem;
+    border-radius: 12px;
+    text-align: center;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    color: #333;
+    border: 1px solid #e0e0e0;
+}
         .link-card:hover {
             transform: translateY(-8px);
             box-shadow: 0 12px 20px rgba(37, 117, 252, 0.15);
@@ -151,58 +154,44 @@
 </head>
 <body>
     <div class="header">
-        <h1>Мой личный сайт</h1>
-        <p>Добро пожаловать на мой сайт-портфолио</p>
     </div>
-
     <div class="container">
         <div class="main-text">
-            <p>Привет! Меня зовут Вероника, я учусь в </p>
-            <p>В центре страницы вы видите этот текст, а ниже расположены четыре ссылки на дополнительные страницы, где я подробнее расскажу о разных аспектах моей жизни и увлечениях.</p>
-            <p>Я учусь программированию, созданию веб-сайтов и интересуюсь современными технологиями. Этот сайт — один из моих первых проектов, и я буду рад поделиться с вами своей историей.</p>
+            <p>Привет! Меня зовут Вероника, я учусь в <a href="https://tspu.ru/">ТГПУ</a></p>
+            <p>Этот сайт сделан как домашняя работа и на этом сайте я бы хотел рассказать о своей любимой группе The Neighbourhood</p>
+            <p>Ниже представлены три гиперссылки в которых я расскажу о самой группе, их песнях и интересных фактах</p>
         </div>
-        <div class="links-container">
-            <a href="about.html" class="link-card">
-                <div class="link-icon">
-                    <i class="fas fa-user"></i>
-                </div>
-                <div class="link-title">Обо мне</div>
-                <div class="link-description">Узнайте больше о моей личности, ценностях и жизненных принципах</div>
-            </a>
-
-            <a href="hobbies.html" class="link-card">
-                <div class="link-icon">
-                    <i class="fas fa-heart"></i>
-                </div>
-                <div class="link-title">Хобби</div>
-                <div class="link-description">Мои увлечения, интересы и занятия в свободное время</div>
-            </a>
-
-            <a href="projects.html" class="link-card">
-                <div class="link-icon">
-                    <i class="fas fa-code"></i>
-                </div>
-                <div class="link-title">Проекты</div>
-                <div class="link-description">Программистские и другие проекты, над которыми я работал</div>
-            </a>
-
-            <a href="contact.html" class="link-card">
-                <div class="link-icon">
-                    <i class="fas fa-envelope"></i>
-                </div>
-                <div class="link-title">Контакты</div>
-                <div class="link-description">Как связаться со мной и найти в социальных сетях</div>
-            </a>
+ <div class="links-container">
+    <a href="history.html" class="link-card">
+        <div class="link-icon">
+            <i class="fas fa-clock"></i>
         </div>
+        <div class="link-title">История создания</div>
+        <div class="link-description">О биографии группы The Neighbourhood и их участников</div>
+    </a>
+
+    <a href="popularsongs.html" class="link-card">
+        <div class="link-icon">
+            <i class="fas fa-music"></i>
+        </div>
+        <div class="link-title">Самые популярные песни</div>
+        <div class="link-description">Топ-песни группы, их создания и история за этими песнями</div>
+    </a>
+    <a href="facts.html" class="link-card">
+        <div class="link-icon">
+            <i class="fas fa-exclamation-circle"></i>
+        </div>
+        <div class="link-title">Интересные факты</div>
+        <div class="link-description">Факты о группе, от самых известных до которых возможно никто и не знает</div>
+    </a>
+</div>
     </div>
     <div class="footer">
-        <p>Создано в рамках курса CS50 | 2023</p>
     </div>
     <script>
         document.querySelectorAll('.link-card').forEach(card => {
             card.addEventListener('click', function(e) {
                 const pageName = this.querySelector('.link-title').textContent;
-                alert(`В реальном сайте здесь был бы переход на страницу "${pageName}".\n\nДля полноценной работы создайте файлы about.html, hobbies.html, projects.html и contact.html в той же папке, что и этот файл.`);
             });
         });
     </script>
